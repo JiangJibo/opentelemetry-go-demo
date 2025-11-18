@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package hello;
+
+option go_package = "./hello;hello";
+
+// 定义Hello服务
+service HelloService {
+  // 定义hello方法，接收HelloRequest并返回HelloResponse
+  rpc Hello (HelloRequest) returns (HelloResponse);
+}
+
+// 请求消息，包含name属性
+message HelloRequest {
+  string name = 1;
+}
+
+// 响应消息，包含问候语
+message HelloResponse {
+  string message = 1;
+}
