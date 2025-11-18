@@ -40,6 +40,7 @@ func Bootstrap() bool {
 		log.Fatalf("unable to create kafka consumer group: %v", err)
 		return false
 	}
+
 	handler := otelsarama.WrapConsumerGroupHandler(&consumerHandler{})
 
 	ctx, cancel := context.WithCancel(context.Background())
